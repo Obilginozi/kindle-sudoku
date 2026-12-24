@@ -172,9 +172,14 @@
     }
   }
 
+  /* Turkish devices start in Turkish, every other language starts in English. */
+  function deviceLang() {
+    return /^tr\b/i.test(navigator.language || navigator.userLanguage || '') ? 'tr' : 'en';
+  }
+
   function load() {
     var raw, data, i;
-    state = { lang: '', checkConflicts: true, lastPlayer: '', players: [] };
+    state = { lang: deviceLang(), checkConflicts: true, lastPlayer: '', players: [] };
     try {
       raw = localStorage.getItem(KEY);
     } catch (e) {

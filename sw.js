@@ -1,5 +1,7 @@
 /* Caches the game after the first online open so Kindle can reload it in airplane mode. */
-var CACHE = 'kindle-sudoku-v11';
+/* The origin is shared with other pages, so only caches with this prefix are ours. */
+var PREFIX = 'kindle-sudoku-';
+var CACHE = PREFIX + 'v12';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -17,7 +19,7 @@ self.addEventListener('activate', function (event) {
       var pending = [];
       var i;
       for (i = 0; i < keys.length; i++) {
-        if (keys[i] !== CACHE) pending.push(caches.delete(keys[i]));
+        if (keys[i].indexOf(PREFIX) === 0 && keys[i] !== CACHE) pending.push(caches.delete(keys[i]));
       }
       return Promise.all(pending);
     }).then(function () {
@@ -37,8 +39,10 @@ self.addEventListener('fetch', function (event) {
       });
       return response;
     })['catch'](function () {
-      return caches.match(request).then(function (cached) {
-        return cached || caches.match('./index.html');
+      return caches.open(CACHE).then(function (cache) {
+        return cache.match(request).then(function (cached) {
+          return cached || cache.match('./index.html');
+        });
       });
     })
   );
