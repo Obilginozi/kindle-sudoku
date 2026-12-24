@@ -84,3 +84,57 @@ node tools/generate-puzzles.js
 ```
 
 Komut her seviyeye 40 tek çözümlü bulmaca koyar ve `index.html` dosyasını baştan yazar.
+
+## English
+
+A classic 9×9 Sudoku that runs in the Kindle web browser. Every puzzle has exactly one solution and never needs a technique above its level.
+
+Difficulty comes from the hardest logical step a puzzle requires, not from the number of empty cells:
+
+| Level | Technique |
+| --- | --- |
+| Beginner | Hidden and naked singles |
+| Easy | Box-line reduction |
+| Medium | Naked and hidden pairs |
+| Hard | Triples and X-Wing |
+| Expert | Swordfish and XY-Wing |
+| Top level | XYZ-Wing |
+
+The interface is available in Turkish and English. Progress, stats and an unfinished game stay in the browser's local storage. There is no animation and no ticking clock; the timer only updates when you make a move, erase or open the menu.
+
+### Play on a Kindle
+
+No jailbreak is needed. Do not open the file as a book, because EPUB, AZW3 and KFX do not run JavaScript. Keep JavaScript enabled in the browser settings.
+
+**Firmware 5.16.4 and later**
+
+1. Open `https://obilginozi.github.io/kindle-sudoku/` in the Kindle browser.
+2. Wait for the home screen, then bookmark the page.
+3. Turn on airplane mode. The bookmark now opens the game without a connection.
+
+**Firmware 5.16.3 and earlier**
+
+1. Connect the Kindle over USB and copy `index.html` to the root of the drive.
+2. Eject it safely, then open `file:///mnt/us/index.html` in the experimental browser.
+3. Bookmark the page and turn on airplane mode.
+
+### How to play
+
+1. Choose TR or EN on the home screen.
+2. Start a new game, enter a player name and pick a level. No level is locked.
+3. Tap a cell, then a number. Notes mode writes pencil marks in empty cells.
+4. With conflicts on, a number that repeats in its row, column or box is shown in inverted colors.
+5. Hint explains the next logical step and fills in one cell.
+6. Menu saves the time and returns home. An unfinished game survives closing the browser.
+
+If you see ghosting, the refresh button on the home screen clears the display once.
+
+### Regenerate the puzzles
+
+Run this on a computer with Node.js, not on the Kindle:
+
+```bash
+node tools/generate-puzzles.js
+```
+
+It builds 40 puzzles with a single solution for each level and rewrites `index.html`.
